@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #eee;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: #e2b96f;
+}
+
+#info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+#turno strong {
+  color: #e2b96f;
+}
+
+#reiniciar {
+  background: #e2b96f;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #1a1a2e;
+  transition: background 0.2s;
+}
+
+#reiniciar:hover {
+  background: #c9993e;
+}
+
+canvas {
+  border: 4px solid #e2b96f;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   NOVO: Estilos do Modal de configuração
+   ===================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.oculto {
+  display: none;
+}
+
+.modal-box {
+  background: #16213e;
+  border: 2px solid #e2b96f;
+  border-radius: 12px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 340px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.modal-box h2 {
+  color: #e2b96f;
+  font-size: 1.4rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.modal-section p {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+.opcoes-cor,
+.opcoes-nivel {
+  display: flex;
+  gap: 12px;
+}
+
+/* Botões de cor */
+.btn-cor {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #444;
+  background: #0f3460;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.btn-cor.selecionado {
+  border-color: #e2b96f;
+  background: #1a3a6e;
+  color: #e2b96f;
+  font-weight: bold;
+}
+
+.bolinha {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #888;
+}
+
+.bolinha.branca { background: #f5f5f5; }
+.bolinha.preta  { background: #222; }
+
+/* Botões de nível */
+.btn-nivel {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #444;
+  background: #0f3460;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-nivel.selecionado {
+  border-color: #e2b96f;
+  background: #1a3a6e;
+  color: #e2b96f;
+  font-weight: bold;
+}
+
+.btn-cor:hover,
+.btn-nivel:hover {
+  filter: brightness(1.2);
+}
+/*Seleciona apenas um elemento HTML único que possua o atributo id="nomedaclasse".
+Uso: Deve ser usado para elementos únicos, como a estrutura principal de um layout
+(ex: #header, #footer) ou para MANIPULAÇÃO ESPECÍFICA COM JavaScript.*/
+#btn-iniciar-jogo {
+  background: #e2b96f;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1a1a2e;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+#btn-iniciar-jogo:hover {
+  background: #c9993e;
+}
+/* FIM Modal */
+
+/* =====================================================
+   NOVO: Estilos do Placar
+   ===================================================== */
+#placar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 14px;
+  background: #0f3460;
+  border: 2px solid #e2b96f44;
+  border-radius: 10px;
+  padding: 10px 32px;
+}
+
+.placar-lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.placar-label {
+  font-size: 0.85rem;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.placar-pts {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #e2b96f;
+  line-height: 1.2;
+}
+
+.placar-vs {
+  font-size: 1rem;
+  color: #555;
+  font-weight: bold;
+}
+/* FIM Placar */

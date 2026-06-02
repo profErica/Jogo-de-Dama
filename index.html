@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo de Damas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- =====================================================
+       NOVO: Modal de configuração inicial (cor + nível IA)
+       ===================================================== -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+      <h2>⚙️ Configurar Partida</h2>
+
+      <div class="modal-section">
+        <p>Escolha sua cor:</p>
+        <div class="opcoes-cor">
+          <button class="btn-cor selecionado" data-cor="branca">
+            <span class="bolinha branca"></span> Brancas
+          </button>
+          <button class="btn-cor" data-cor="preta">
+            <span class="bolinha preta"></span> Pretas
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <p>Nível da IA:</p>
+        <div class="opcoes-nivel">
+          <button class="btn-nivel selecionado" data-nivel="1">🟢 Fácil</button>
+          <button class="btn-nivel" data-nivel="2">🟡 Médio</button>
+          <button class="btn-nivel" data-nivel="3">🔴 Difícil</button>
+        </div>
+      </div>
+
+      <button id="btn-iniciar-jogo">▶ Iniciar Jogo</button>
+    </div>
+  </div>
+  <!-- FIM Modal -->
+
+  <h1>Jogo de Damas</h1>
+
+  <!-- =====================================================
+       Placar com pontuação por partida
+       ===================================================== -->
+  <div id="placar">
+    <div class="placar-lado">
+      <span class="placar-label">🧑 Jogador</span>
+      <span class="placar-pts" id="pts-jogador">0</span>
+    </div>
+    <div class="placar-vs">VS</div>
+    <div class="placar-lado">
+      <span class="placar-label">🤖 IA</span>
+      <span class="placar-pts" id="pts-ia">0</span>
+    </div>
+  </div>
+  <!-- FIM Placar -->
+
+  <div id="info">
+    <span id="turno">Vez do: <strong>Brancas</strong></span>
+    <button id="reiniciar">Reiniciar</button>
+  </div>
+
+  <canvas id="tabuleiro" width="560" height="560"></canvas>
+
+  <script src="script.js"></script>
+  <script src="ia_3.js"></script>
+</body>
+</html>
